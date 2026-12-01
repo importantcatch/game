@@ -10,8 +10,8 @@
 #include <filesystem>
 #include <thread>
 
-constexpr uint32_t windowStartWidth = 400;
-constexpr uint32_t windowStartHeight = 400;
+constexpr uint32_t windowStartWidth = 800;
+constexpr uint32_t windowStartHeight = 600;
 
 struct AppContext {
     SDL_Window* window;
@@ -168,11 +168,14 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     auto green = (std::sin(time / 2) + 1) / 2.0 * 255;
     auto blue = (std::sin(time) * 2 + 1) / 2.0 * 255;
     
+    // make tiger move
+    auto rect = new SDL_FRect{(std::sin(time) + 1) * 300, (std::cos(time) + 1) * 200, 200, 200};
+    
     SDL_SetRenderDrawColor(app->renderer, red, green, blue, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(app->renderer);
 
     // Renderer uses the painter's algorithm to make the text appear above the image, we must render the image first.
-    SDL_RenderTexture(app->renderer, app->imageTex, NULL, NULL);
+    SDL_RenderTexture(app->renderer, app->imageTex, NULL, rect);
     SDL_RenderTexture(app->renderer, app->messageTex, NULL, &app->messageDest);
 
     SDL_RenderPresent(app->renderer);
