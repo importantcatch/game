@@ -40,6 +40,7 @@ endif()
 target_sources(${EXECUTABLE_NAME} 
 PRIVATE 
     src/main.cpp
+    src/game.cpp
     src/iosLaunchScreen.storyboard
 )
 # What is iosLaunchScreen.storyboard? This file describes what Apple's mobile platforms
