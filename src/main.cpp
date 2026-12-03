@@ -12,7 +12,7 @@
 constexpr uint32_t windowStartWidth = 400;
 constexpr uint32_t windowStartHeight = 400;
 
-GameLoop* game;
+GameLoop* game = new GameLoop();
 
 SDL_AppResult SDL_Fail(){
     SDL_LogError(SDL_LOG_CATEGORY_CUSTOM, "Error %s", SDL_GetError());
@@ -69,14 +69,13 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
     
     SDL_SetRenderVSync(renderer, -1);   // enable vysnc
     
-    game = new GameLoop();
-    AppContext* app = (AppContext*)appstate;
+    auto* app = (AppContext*)*appstate;
     if (not game->init(app)) {
         return SDL_Fail();
     }
     
     SDL_Log("Application started successfully!");
-
+    
     return SDL_APP_CONTINUE;
 }
 

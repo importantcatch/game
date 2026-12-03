@@ -20,10 +20,9 @@ bool GameLoop::init(AppContext* app) {
     // render the font to a surface
     const std::string_view text = "Hello SDL!";
     SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, text.data(), text.length(), { 255,255,255 });
-
     // make a texture from the surface
     messageTex = SDL_CreateTextureFromSurface(app->renderer, surfaceMessage);
-
+    
     // we no longer need the font or the surface, so we can destroy those now.
     TTF_CloseFont(font);
     SDL_DestroySurface(surfaceMessage);
@@ -74,11 +73,14 @@ void GameLoop::update(AppContext* app) {
     auto green = (std::sin(time / 2) + 1) / 2.0 * 255;
     auto blue = (std::sin(time) * 2 + 1) / 2.0 * 255;
     
+    // make tiger move
+    auto rect = new SDL_FRect{(std::sin(time) + 1) * 100, (std::cos(time) + 1) * 100, 200, 200};
+    
     SDL_SetRenderDrawColor(app->renderer, red, green, blue, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(app->renderer);
-
+    
     // Renderer uses the painter's algorithm to make the text appear above the image, we must render the image first.
-    SDL_RenderTexture(app->renderer, imageTex, NULL, NULL);
+    SDL_RenderTexture(app->renderer, imageTex, NULL, rect);
     SDL_RenderTexture(app->renderer, messageTex, NULL, &messageDest);
 
     SDL_RenderPresent(app->renderer);
