@@ -21,7 +21,7 @@ class GameLoop{
         void handle_event(AppContext* app, SDL_Event* event);
         void clean(AppContext* app);
     private:
-        SDL_Texture* messageTex, *imageTex;
+        SDL_Texture* messageTex, *imageTex, *funnyCatTex;
         SDL_FRect messageDest;
         MIX_Track* track;
 };

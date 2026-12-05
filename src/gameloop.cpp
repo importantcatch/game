@@ -31,6 +31,11 @@ bool GameLoop::init(AppContext* app) {
     auto svg_surface = IMG_Load((basePath / "gs_tiger.svg").string().c_str());
     imageTex = SDL_CreateTextureFromSurface(app->renderer, svg_surface);
     SDL_DestroySurface(svg_surface);
+
+    // load jpg
+    auto funnyCatSurface = IMG_Load((basePath / "funny_cat.jpg").string().c_str());
+    funnyCatTex = SDL_CreateTextureFromSurface(app->renderer, funnyCatSurface);
+    SDL_DestroySurface(funnyCatSurface);
     
 
     // get the on-screen dimensions of the text. this is necessary for rendering it
@@ -67,6 +72,7 @@ bool GameLoop::init(AppContext* app) {
 }
 
 void GameLoop::update(AppContext* app) {
+    SDL_RenderClear(app->renderer);
     // draw a color
     auto time = SDL_GetTicks() / 1000.f;
     auto red = (std::sin(time) + 1) / 2.0 * 255;
@@ -75,13 +81,18 @@ void GameLoop::update(AppContext* app) {
     
     // make tiger move
     auto rect = new SDL_FRect{(std::sin(time) + 1) * 100, (std::cos(time) + 1) * 100, 200, 200};
-    
+    auto rectCentre = new SDL_FRect{150, 150, 100, 100};
+
     SDL_SetRenderDrawColor(app->renderer, red, green, blue, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(app->renderer);
     
     // Renderer uses the painter's algorithm to make the text appear above the image, we must render the image first.
     SDL_RenderTexture(app->renderer, imageTex, NULL, rect);
     SDL_RenderTexture(app->renderer, messageTex, NULL, &messageDest);
+
+    // Render and rotate cat
+    //SDL_RenderTexture(app->renderer, funnyCatTex, NULL, rectCentre);
+    SDL_RenderTextureRotated(app->renderer, funnyCatTex, NULL, rectCentre, (std::sin(time) + 1) * 180, NULL, SDL_FLIP_NONE);
 
     SDL_RenderPresent(app->renderer);
 }
@@ -96,5 +107,8 @@ void GameLoop::clean(AppContext* app) {
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     //Mix_FreeMusic(app->music); // this call blocks until the music has finished fading
     SDL_CloseAudioDevice(app->audioDevice);
+    SDL_DestroyTexture(imageTex);
+    SDL_DestroyTexture(funnyCatTex);
+    SDL_DestroyTexture(messageTex);
 }
 
