@@ -81,7 +81,7 @@ void GameLoop::update(AppContext* app) {
     
     // make tiger move
     auto rect = new SDL_FRect{(std::sin(time) + 1) * 100, (std::cos(time) + 1) * 100, 200, 200};
-    auto rectCentre = new SDL_FRect{150, 150, 100, 100};
+    auto rectCentre = new SDL_FRect{150, 150, 500, 500};
 
     SDL_SetRenderDrawColor(app->renderer, red, green, blue, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(app->renderer);
@@ -92,7 +92,7 @@ void GameLoop::update(AppContext* app) {
 
     // Render and rotate cat
     //SDL_RenderTexture(app->renderer, funnyCatTex, NULL, rectCentre);
-    SDL_RenderTextureRotated(app->renderer, funnyCatTex, NULL, rectCentre, (std::sin(time) + 1) * 180, NULL, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(app->renderer, funnyCatTex, NULL, rectCentre, (std::sin(time) + 1) * 360, NULL, SDL_FLIP_NONE);
 
     SDL_RenderPresent(app->renderer);
 }
