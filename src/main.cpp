@@ -6,6 +6,7 @@
 #include <SDL3_mixer/SDL_mixer.h>
 #include <SDL3_image/SDL_image.h>
 #include <string_view>
+#include <string>
 #include "context.h"
 #include "gameloop.h"
 
@@ -70,10 +71,14 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
     SDL_SetRenderVSync(renderer, -1);   // enable vysnc
     
     auto* app = (AppContext*)*appstate;
-    if (not game->init(app)) {
+    if (!game->init(app)) {
         return SDL_Fail();
     }
-    
+
+    uint64_t fps = 0;
+    SDL_Log(std::to_string(fps).c_str());
+    uint64_t lastTime = 0;
+
     SDL_Log("Application started successfully!");
     
     return SDL_APP_CONTINUE;
@@ -94,7 +99,20 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event* event) {
 SDL_AppResult SDL_AppIterate(void *appstate) {
     auto* app = (AppContext*)appstate;
 
-    game->update(app);
+    uint64_t currentTime = SDL_GetTicks();
+
+    game->tick(app);
+
+    // fps++;
+
+    // if (currentTime > lastTime + 1000)
+    // {
+    //     lastTime = currentTime;
+    //     std::string title = "FPS: ";
+    //     title += std::to_string(fps);
+    //     SDL_SetWindowTitle(app->window, title.c_str());
+    //     fps=0;
+    // }
 
     return app->app_quit;
 }
