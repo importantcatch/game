@@ -13,6 +13,10 @@
 constexpr uint32_t windowStartWidth = 400;
 constexpr uint32_t windowStartHeight = 400;
 
+uint64_t fps;
+uint64_t currentTime;
+uint64_t lastTime;
+
 GameLoop* game = new GameLoop();
 
 SDL_AppResult SDL_Fail(){
@@ -75,9 +79,8 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
         return SDL_Fail();
     }
 
-    uint64_t fps = 0;
-    SDL_Log(std::to_string(fps).c_str());
-    uint64_t lastTime = 0;
+    fps = 0;
+    lastTime = 0;
 
     SDL_Log("Application started successfully!");
     
@@ -99,20 +102,26 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event* event) {
 SDL_AppResult SDL_AppIterate(void *appstate) {
     auto* app = (AppContext*)appstate;
 
-    uint64_t currentTime = SDL_GetTicks();
+    currentTime = SDL_GetTicks();
 
     game->tick(app);
 
-    // fps++;
+    uint64_t deltaTime = SDL_GetTicks() - currentTime;
+    if (deltaTime < 16)
+    {
+        SDL_Delay(16 - deltaTime);
+    }
 
-    // if (currentTime > lastTime + 1000)
-    // {
-    //     lastTime = currentTime;
-    //     std::string title = "FPS: ";
-    //     title += std::to_string(fps);
-    //     SDL_SetWindowTitle(app->window, title.c_str());
-    //     fps=0;
-    // }
+    fps++;
+
+    if (currentTime > lastTime + 1000)
+    {
+        lastTime = currentTime;
+        std::string title = "FPS: ";
+        title += std::to_string(fps);
+        SDL_SetWindowTitle(app->window, title.c_str());
+        fps=0;
+    }
 
     return app->app_quit;
 }
