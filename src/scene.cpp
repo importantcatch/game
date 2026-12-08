@@ -77,7 +77,9 @@ bool Scene::init(AppContext* app)
 
 void Scene::handle_input(AppContext* app, SDL_Event* event) 
 {
-
+    if (event->type == SDL_EVENT_KEY_DOWN){
+//      entityArr[3]->move(event->key);
+    }
 }
 
 void Scene::update(AppContext* app)

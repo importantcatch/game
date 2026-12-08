@@ -8,10 +8,12 @@ class Player : Entity {
         Player(){}
         ~Player(){}
         
-        void init();
+        void init(SDL_Renderer* renderer);
         void draw(SDL_Renderer* renderer);
         void update();
         void move();
+    private:
+        int w, h;
 };
 
 #endif

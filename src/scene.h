@@ -3,6 +3,7 @@
 
 #include "context.h"
 #include "entity.h"
+#include "player.h"
 #include <filesystem>
 #include <thread>
 #include <cmath>

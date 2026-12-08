@@ -2,6 +2,8 @@
 #define ENTITY_H
 
 #include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <string>
 
 struct Position {
     int x;
@@ -14,11 +16,12 @@ class Entity {
         ~Entity(){}
         
         void init();
-        void draw();
+        void draw(SDL_Renderer* renderer);
         void update();
         SDL_Texture* getTexture();
         Position getPosition();
         bool setTexture(SDL_Texture* newtexture);
+        bool createTexture(std::string filepath, SDL_Renderer* renderer);
         bool setPosition(Position newPos);
     private:
         Position pos;

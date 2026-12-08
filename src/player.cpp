@@ -1,6 +1,6 @@
 #include "player.h"
 
-void Player::init(){
+void Player::init(SDL_Renderer* renderer){
     
 }
 
