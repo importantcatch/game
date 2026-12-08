@@ -25,7 +25,7 @@ class Scene {
     private:
         SDL_FRect messageDest;
         MIX_Track* track;
-        Entity entityArr[1000];
+        Entity* entityArr[1000];
 };
 
 #endif
