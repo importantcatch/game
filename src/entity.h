@@ -12,7 +12,8 @@ class Entity {
     public:
         Entity(){}
         ~Entity(){}
-
+        
+        void init();
         void draw();
         void update();
         SDL_Texture* getTexture();
