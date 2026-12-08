@@ -16,11 +16,11 @@ class Entity {
         void draw();
         void update();
         SDL_Texture* getTexture();
-        Position* getPosition();
+        Position getPosition();
         bool setTexture(SDL_Texture* newtexture);
-        bool setPosition(Position* newPos);
+        bool setPosition(Position newPos);
     private:
-        Position* pos;
+        Position pos;
         SDL_Texture* texture;
 };
 

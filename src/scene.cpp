@@ -21,7 +21,7 @@ bool Scene::init(AppContext* app)
     // render the font to a surface
     const std::string_view text = "Hello SDL!";
     SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, text.data(), text.length(), { 255,255,255 });
-
+    
     // make a texture from the surface
     entityArr[0].setTexture(SDL_CreateTextureFromSurface(app->renderer, surfaceMessage));
     
@@ -44,16 +44,14 @@ bool Scene::init(AppContext* app)
     auto messageTexProps = SDL_GetTextureProperties(entityArr[0].getTexture());
     // initiating positions of entities
     Position pos = {0, 0};
-    entityArr[0].setPosition(&pos);
-    SDL_Log(std::to_string(entityArr[0].getPosition()->x).c_str());
+    entityArr[0].setPosition(pos);
 
-    SDL_FRect messageDest{
-            .x = float(entityArr[0].getPosition()->x),
-            .y = float(entityArr[0].getPosition()->y),
+    messageDest = {
+            .x = float(entityArr[0].getPosition().x),
+            .y = float(entityArr[0].getPosition().y),
             .w = float(SDL_GetNumberProperty(messageTexProps, SDL_PROP_TEXTURE_WIDTH_NUMBER, 0)),
             .h = float(SDL_GetNumberProperty(messageTexProps, SDL_PROP_TEXTURE_HEIGHT_NUMBER, 0))
     };
-    SDL_Log(std::to_string(messageDest.x).c_str());
 
     // init SDL Mixer
     MIX_Mixer* mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, NULL);
@@ -114,6 +112,7 @@ void Scene::render(AppContext* app)
     //SDL_Log(std::to_string(messageDest.x).c_str());
     // Renderer uses the painter's algorithm to make the text appear above the image, we must render the image first.
     SDL_RenderTexture(app->renderer, entityArr[1].getTexture(), NULL, rect);
+    
     
     bool test = SDL_RenderTexture(app->renderer, entityArr[0].getTexture(), NULL, &messageDest);
     if (!test) SDL_Log("failed to render text");    

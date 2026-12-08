@@ -5,7 +5,7 @@ SDL_Texture* Entity::getTexture()
     return texture;
 }
 
-Position* Entity::getPosition()
+Position Entity::getPosition()
 {
     return pos;
 }
@@ -21,13 +21,8 @@ bool Entity::setTexture(SDL_Texture* newTexture)
     return true;
 }
 
-bool Entity::setPosition(Position* newPos)
+bool Entity::setPosition(Position newPos)
 {
-    if (!newPos)
-    {
-        SDL_Log("new position error");
-        return false;
-    }
     pos = newPos;
     return true;
 }
