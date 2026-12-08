@@ -3,7 +3,7 @@
 
 #include "entity.h"
 
-class Player : Entity {
+class Player : public Entity {
     public:
         Player(){}
         ~Player(){}
@@ -11,7 +11,7 @@ class Player : Entity {
         void init(SDL_Renderer* renderer);
         void draw(SDL_Renderer* renderer);
         void update();
-        void move();
+        void move(SDL_KeyboardEvent key);
     private:
         int w, h;
 };

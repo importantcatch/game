@@ -21,6 +21,9 @@ bool Scene::init(AppContext* app)
     entityArr[0] = new Entity();
     entityArr[1] = new Entity();
     entityArr[2] = new Entity();
+    entityArr[3] = new Player();
+    
+    ((Player*)entityArr[3])->init(app->renderer);
 
     // render the font to a surface
     const std::string_view text = "Hello SDL!";
@@ -82,7 +85,7 @@ bool Scene::init(AppContext* app)
 void Scene::handle_input(AppContext* app, SDL_Event* event) 
 {
     if (event->type == SDL_EVENT_KEY_DOWN){
-//      entityArr[3]->move(event->key);
+      ((Player*)entityArr[3])->move(event->key);
     }
 }
 
@@ -124,7 +127,9 @@ void Scene::render(AppContext* app)
     if (!test) SDL_Log("failed to render text");    
     // Render and rotate cat
     SDL_RenderTextureRotated(app->renderer, entityArr[2]->getTexture(), NULL, rectCentre, (std::sin(time) + 1) * 360, NULL, SDL_FLIP_NONE);
-
+    
+    ((Player*)entityArr[3])->draw(app->renderer);
+    
     SDL_RenderPresent(app->renderer);
 }
 

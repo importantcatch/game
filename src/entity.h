@@ -15,15 +15,15 @@ class Entity {
         Entity(){}
         ~Entity(){}
         
-        void init();
-        void draw(SDL_Renderer* renderer);
-        void update();
+        void init(SDL_Renderer* renderer){};
+        void draw(SDL_Renderer* renderer){};
+        void update(){};
         SDL_Texture* getTexture();
         Position getPosition();
         bool setTexture(SDL_Texture* newtexture);
         bool createTexture(std::string filepath, SDL_Renderer* renderer);
         bool setPosition(Position newPos);
-    private:
+    protected:
         Position pos;
         SDL_Texture* texture;
 };
