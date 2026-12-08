@@ -2,6 +2,7 @@
 #define SCENE_H
 
 #include "context.h"
+#include "entity.h"
 #include <filesystem>
 #include <thread>
 #include <cmath>
@@ -22,9 +23,9 @@ class Scene {
         void render(AppContext* app);
         void clean(AppContext* app);
     private:
-        SDL_Texture* messageTex, *imageTex, *funnyCatTex;
         SDL_FRect messageDest;
         MIX_Track* track;
+        Entity entityArr[1000];
 };
 
 #endif
