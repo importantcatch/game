@@ -43,6 +43,7 @@ PRIVATE
     src/gameloop.cpp
     src/scene.cpp
     src/entity.cpp
+    src/player.cpp
     src/iosLaunchScreen.storyboard
 )
 # What is iosLaunchScreen.storyboard? This file describes what Apple's mobile platforms

@@ -26,3 +26,4 @@ bool Entity::setPosition(Position newPos)
     pos = newPos;
     return true;
 }
+
