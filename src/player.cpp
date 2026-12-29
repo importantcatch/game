@@ -1,7 +1,20 @@
 #include "player.h"
+#include <filesystem>
+
 
 void Player::init(SDL_Renderer* renderer){
-    createTexture("build/gs_tiger.svg", renderer);
+    #if __ANDROID__
+        std::filesystem::path basePath = "";   // on Android we do not want to use basepath. Instead, assets are available at the root directory.
+    #else
+        auto basePathPtr = SDL_GetBasePath();
+        if (not basePathPtr){
+            SDL_Log("basePath error");
+        }
+        const std::filesystem::path basePath = basePathPtr;
+    #endif
+
+    const auto texturePath = basePath / "gs_tiger.svg";
+    createTexture(texturePath.string().c_str(), renderer);
     pos.x = 10;
     pos.y = 10;
     h = 100;

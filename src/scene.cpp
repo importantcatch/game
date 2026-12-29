@@ -17,6 +17,8 @@ bool Scene::init(AppContext* app)
     if (not font) {
         return false;
     }
+
+    SDL_Log(basePath.string().c_str());
     
     entityArr[0] = new Entity();
     entityArr[1] = new Entity();
